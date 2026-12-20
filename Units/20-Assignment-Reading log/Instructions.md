@@ -24,3 +24,14 @@ Keep your completed **Starter.py** and the output from both runs together. Follo
 
 - Print a book title and the combined page count for two reading sessions.
 - Check that changing one session updates the total without editing the calculation.
+
+<!-- openlearn:question
+for: "Starter.py"
+prompt: "If you change only evening_pages from 6 to 9, how should the daily total change?"
+choices:
+  - "It should stay the same."
+  - "It should increase by 9 pages."
+  - "It should increase by 3 pages."
+correct: 3
+hint: "How many more pages did you read in the evening than in the original log?"
+-->

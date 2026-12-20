@@ -31,5 +31,7 @@ weeks:
   - Read the second day’s page count using a list index.
   - Add a fourth day and check the new total by hand.
   materials:
+  - path: Units/30-Lists/Instructions.md
+    title: Start here
   - path: Units/30-Lists/Lesson.md
     title: Materials · Lesson

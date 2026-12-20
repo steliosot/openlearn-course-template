@@ -17,9 +17,12 @@ Python starts counting positions at zero. The expression `pages[0]` reads the fi
 1. Change the first output line to show Tuesday's page count. Use the list to look up the value. Run your file and compare the result with the second entry.
 2. On Thursday you read 7 pages. Add that day to the end of the list, separating the entries with commas. Predict the new total before you run the program again.
 
-Did Tuesday's count stay the same when you added Thursday?
-
-## Check your progress
-
-- Read the second day’s page count using a list index.
-- Add a fourth day and check the new total by hand.
+<!-- openlearn:question
+prompt: "After you add Thursday at the end of the list, which expression reads Tuesday’s page count?"
+choices:
+  - "pages[2]"
+  - "pages[1]"
+  - "pages[3]"
+correct: 2
+hint: "If Monday is at index zero, which index comes next?"
+-->
