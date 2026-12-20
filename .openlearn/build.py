@@ -119,14 +119,29 @@ def build():
     badge = label(settings.get("shortTitle", initials or "OL"), "shortTitle", 3)
     if not badge.isalpha():
         raise ValueError("Use one to three letters for shortTitle.")
-    course = {"name": name, "shortTitle": badge}
+    course = {"format": "openlearn-units-v1", "name": name, "shortTitle": badge}
     if settings.get("description"):
         course["description"] = label(settings["description"], "description", 3000)
     course["weeks"] = []
     copies = {}
     numbers = {"Unit": 0, "Assignment": 0}
     total = count = 0
-    milestones = settings.get("milestones", {}).copy()
+
+    def key(folder):
+        return unicodedata.normalize("NFC", PREFIX.sub("", str(folder))).lower()
+
+    def lookup(mapping, folder, fallback):
+        if folder in mapping:
+            return mapping[folder]
+        matches = [k for k in mapping if key(k) == key(folder)]
+        return mapping[matches[0]] if len(matches) == 1 else fallback
+
+    milestones = settings.get("milestones", {})
+    ids = settings.get("ids", {})
+    if not isinstance(ids, dict):
+        raise ValueError("Provide permanent IDs as a mapping of folder names to text.")
+    seen = set()
+    topics = set()
     for unit in children(UNITS):
         if not unit.is_dir():
             print(f"Move {unit} into a unit folder to include it.", file=sys.stderr)
@@ -144,7 +159,12 @@ def build():
         title = f"{kind} {numbers[kind]} · {label(topic, unit)}"
         defaults = (["Complete the assignment.", "Check the work against the brief."] if assignment
                     else ["Review the materials.", "Practise the main idea."])
-        goals = milestones.pop(unit.name, defaults)
+        identity = lookup(ids, unit.name, key(unit.name))
+        if not isinstance(identity, str) or not identity.strip() or len(identity) > 255 or identity in seen:
+            raise ValueError(f"Give {unit} a unique folder name or permanent ID.")
+        seen.add(identity)
+        topics.add(key(unit.name))
+        goals = lookup(milestones, unit.name, defaults)
         if not isinstance(goals, list) or len(goals) > 20:
             raise ValueError(f"Provide a list of up to 20 milestones for {unit}.")
         goals = [label(g, unit, 512) for g in goals]
@@ -154,8 +174,9 @@ def build():
         count += len(contents)
         course["weeks"].append({"title": label(title, unit), "objectives": goals,
                                 "materials": [entry for entry, _ in contents]})
-    for key in milestones:
-        print(f"No matching unit for milestones: {key}", file=sys.stderr)
+    for folder in milestones:
+        if key(folder) not in topics:
+            print(f"No matching unit for milestones: {folder}", file=sys.stderr)
     if not 1 <= len(course["weeks"]) <= 100 or count > 256 or total > 8 * 1024 * 1024:
         raise ValueError("Use 1–100 nonempty units with up to 256 student files and 8 MiB of text.")
     paths = {Path(unicodedata.normalize("NFC", item["path"]).lower())

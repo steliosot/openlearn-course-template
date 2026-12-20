@@ -6,18 +6,18 @@ Start with a working course, then replace the examples with your own subject. In
 
 **Reading log lab** is a short Python course with three independent chats and six progress milestones.
 
-| In OpenLearn for Mac | Learning path | What to try |
-| --- | --- | --- |
-| Week 1 | Unit 1 · First program | Open **Start here**, read the lesson and change the title in a copy of the example. |
-| Week 2 | Assignment 1 · Reading log | Open **Assignment brief** and use the starter file to combine two reading sessions. |
-| Week 3 | Unit 2 · Lists | Go straight to the lesson and track several days. |
+| Learning path | What to try |
+| --- | --- |
+| Unit 1 · First program | Open **Start here**, read the lesson and change the title in a copy of the example. |
+| Assignment 1 · Reading log | Open **Assignment brief** and use the starter file to combine two reading sessions. |
+| Unit 2 · Lists | Go straight to the lesson and track several days. |
 
-In OpenLearn, click **+**, choose a fresh local folder, then press **⌘O** and select your module key. Check the repository and choose **Import module**. Try **Learning path**, **Progress** and **All files**. Your conversations and progress stay on your Mac.
+In OpenLearn, click **+**, choose a fresh local folder, then press **⌘O** and select your module key. Check the repository and choose **Import module**. Expand **Materials**, **Exercises** and **Milestones** in the learning path. Your conversations and progress stay on your Mac.
 
 <details>
 <summary>Get a preview key for this sample</summary>
 
-Save the following as plain text in `Reading-log.key.yaml` **outside your repository**. For a copy of this template, change `module.repository` to your own public GitHub URL and update the name and branch. Use the key to import the course. The generated `openlearn.yaml` is the index OpenLearn reads from GitHub.
+Save the following as plain text in `Reading-log.key.yaml` **outside your repository**. For a copy of this template, change `module.repository` to your own public GitHub URL and update the name and branch. Use the key to import the course. The generated `openlearn.yaml` keeps your course compatible with older Mac releases.
 
 ```yaml
 module:
@@ -67,8 +67,21 @@ Units/
 - **Order** folders with a number and a dash. Numbered folders come first, then unnumbered folders alphabetically. The prefix is left out of the title. Empty folders are skipped.
 - **Assignments** start with `Assignment-` after the optional number. They have their own chat and checklist. Keep shorter practice tasks in `Exercises/`. Submission and grading happen outside this template.
 - **Instructions** are optional. Put one `Instructions.md`, `.txt`, `.docx` or `.pptx` at the top of a unit. It appears first as **Start here** or **Assignment brief**.
-- **Materials** includes loose files and the contents of `Materials/`. **Exercises** follows, then any other named folders. The current app shows the group in each file label and keeps the original text paths in **All files**.
-- **Progress** uses the exact folder name in the optional settings. New folders receive two default milestones. The current Mac app matches chats by week position and progress by position and milestone text. Once students start, append units and keep existing milestones stable. For structural changes, publish a new course version with a new branch and key.
+- **Materials** includes loose files and the contents of `Materials/`. **Exercises** follows, then any other named folders. Expand and collapse each group in the learning path. Groups contain the original text files or readable Office copies.
+- **Progress** uses the milestones in the optional settings. New folders receive two default milestones. A student’s check marks stay with their unit and the wording of each milestone.
+
+## How OpenLearn identifies units
+
+OpenLearn 0.3.0 and later can read `Units/` directly, even in a text-only repository without a generated index. Keep the builder for Office documents, compatibility with older versions and automatic validation. Earlier versions display each entry as a week and match sessions by its position.
+
+Use a distinct topic name per folder. You can renumber `20-Lists` to `40-Lists` without changing the unit’s identity. Its chat, model, mode, checked milestones and **Added files** stay together. Changing the topic name creates a new identity by default. To rename an existing unit from `20-Lists` to `40-Collections`, keep its original lower-case ID in `.openlearn/course.yaml` and update its milestone key.
+
+```yaml
+ids:
+  40-Collections: lists
+```
+
+Stable IDs are optional. Keep them unique. Store personal edits separately from published materials. A folder rename changes where OpenLearn looks for working copies.
 
 ## File support
 
