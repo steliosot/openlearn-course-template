@@ -101,7 +101,7 @@ def materials(unit, assignment, copies):
     result = []
     for _, target, title, size in sorted(rows, key=lambda row: row[0]):
         if names.count(title) > 1:
-            title = label(target.relative_to(target.parts[0], unit.name).as_posix(), target)
+            title = label(Path(*target.parts[2:]).as_posix(), target)
         result.append(({"path": target.as_posix(), "title": title}, size))
     return result
 
