@@ -1,0 +1,16 @@
+# Optional. Remove this file to use the default course name and progress checklist.
+name: Reading log lab
+shortTitle: RL
+description: Build a reading log in Python, from one entry to a list of daily page counts.
+
+# Match the folder names under Units/. Omit a folder to use a default checklist.
+milestones:
+  10-First program:
+    - Run Example.py and identify the book title and page count.
+    - Change the title and keep the page count at 12.
+  20-Assignment-Reading log:
+    - Print a book title and the combined page count for two reading sessions.
+    - Check that changing one session updates the total without editing the calculation.
+  30-Lists:
+    - Read the second day’s page count using a list index.
+    - Add a fourth day and check the new total by hand.
